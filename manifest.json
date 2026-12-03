@@ -1,14 +1,10 @@
 {
   "id": "xhs-parser",
   "name": "小红书链接解析",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "填小红书 Cookie 与你的 Cloudflare Worker 地址，解析封面、文案、首屏热评与可选视频画面字幕。",
   "author": "Roche Plugin User",
   "entry": "https://raw.githubusercontent.com/idikale163-source/roche-xhs-parser/main/xhs-parser.js",
   "hash": "",
-  "permissions": [
-    "storage",
-    "ui",
-    "chat"
-  ]
+  "permissions": ["storage", "ui", "chat"]
 }

@@ -162,6 +162,8 @@
       hotComments: parsed.hotComments || [],
       visionSummary: parsed.visionSummary || "",
       visionError: parsed.visionError || "",
+      visionSkipped: parsed.visionSkipped || "",
+      noteType: parsed.noteType || "",
       parsedAt: parsed.parsedAt || Date.now()
     };
     const trimmed = Object.fromEntries(
@@ -320,6 +322,8 @@
       hotComments: normalizeComments(data),
       visionSummary: String(data.analyze || "").trim(),
       visionError: data.vision_error ? String(data.vision_error) : "",
+      visionSkipped: data.vision_skipped ? String(data.vision_skipped) : "",
+      noteType: String(data.note_type || "").trim(),
       parsedAt: Date.now()
     };
 
@@ -537,10 +541,15 @@
         </div>`
       : data.visionError
         ? `<div class="xhs-section">
-            <div class="xhs-section-title">AI 画面解析提示</div>
+            <div class="xhs-section-title">AI 画面解析失败</div>
             <div style="font-size:12px;color:#b45309;">${escapeHtml(data.visionError)}</div>
           </div>`
-        : "";
+        : data.visionSkipped
+          ? `<div class="xhs-section">
+              <div class="xhs-section-title">AI 画面解析未执行</div>
+              <div style="font-size:12px;color:#6b7280;">${escapeHtml(data.visionSkipped)}</div>
+            </div>`
+          : "";
 
     const linkBtn = safeUrl(data.url)
       ? `<a class="xhs-btn" href="${escapeHtml(safeUrl(data.url))}" target="_blank" rel="noopener noreferrer">原链接</a>`
@@ -1125,7 +1134,7 @@
   window.RochePlugin.register({
     id: PLUGIN_ID,
     name: "小红书链接解析",
-    version: "1.2.2",
+    version: "1.2.3",
     apps: [createAppDefinition()],
 
     chat: {
