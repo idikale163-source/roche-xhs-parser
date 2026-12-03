@@ -1,6 +1,6 @@
 (() => {
   // 如果想实现“地址已内置，无需每次填写”，部署好 Worker 后把地址填在这里即可：
-  const DEFAULT_WORKER_URL = "https://xhs-cookie-mcp.idikale163.workers.dev/mcp";
+  const DEFAULT_WORKER_URL = "";
 
   const PLUGIN_ID = "xhs-parser";
   const APP_ID = "xhs-parser-home";
@@ -1125,7 +1125,7 @@
   window.RochePlugin.register({
     id: PLUGIN_ID,
     name: "小红书链接解析",
-    version: "1.2.1",
+    version: "1.2.2",
     apps: [createAppDefinition()],
 
     chat: {
