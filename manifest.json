@@ -1,13 +1,14 @@
 {
   "id": "xhs-parser",
   "name": "小红书链接解析",
-  "version": "1.0.0",
-  "description": "自动解析小红书链接卡片，获取封面、文案、热评，并支持调用视觉模型理解视频画面与字幕。",
+  "version": "1.2.1",
+  "description": "填小红书 Cookie，经你的 Cloudflare Worker 解析封面、文案、首屏热评与可选视频画面字幕。",
   "author": "Roche Plugin User",
   "entry": "https://raw.githubusercontent.com/idikale163-source/roche-xhs-parser/main/xhs-parser.js",
   "hash": "",
   "permissions": [
     "storage",
-    "ui"
+    "ui",
+    "chat"
   ]
 }
